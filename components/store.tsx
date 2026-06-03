@@ -57,7 +57,7 @@ export function Store() {
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         {loading ? (
-          <p className="text-sm text-muted-foreground">Loading products...</p>
+          <p className="text-sm text-muted-foreground">Loading products, please wait...</p>
         ) : (
           <ProductList products={products} onAddToCart={addToCart} />
         )}
