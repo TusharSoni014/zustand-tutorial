@@ -9,13 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useCartStore } from "@/store/cart-store";
 
 type ProductCardProps = {
   product: Product;
-  onAddToCart: (product: Product) => void;
 };
 
-export function ProductCard({ product, onAddToCart }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
+  const { addToCart } = useCartStore();
   return (
     <Card size="sm" className="pt-0">
       <div className="relative aspect-square w-full overflow-hidden">
@@ -38,7 +39,7 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
         <p className="text-xs text-muted-foreground">★ {product.rating}</p>
       </CardContent>
       <CardFooter>
-        <Button className="w-full" onClick={() => onAddToCart(product)}>
+        <Button className="w-full" onClick={() => addToCart(product)}>
           Add to cart
         </Button>
       </CardFooter>

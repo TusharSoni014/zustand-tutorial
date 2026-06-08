@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { CartItem } from "@/types";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -8,29 +7,25 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { useCartStore } from "@/store/cart-store";
 
-type CartSheetProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  cart: CartItem[];
-  onRemove: (productId: number) => void;
-  onUpdateQuantity: (productId: number, quantity: number) => void;
-};
+export function CartSheet() {
+  const {
+    cart,
+    cartOpen,
+    setCartOpen,
+    removeFromCart,
+    increaseQuantity,
+    reduceQuantity,
+  } = useCartStore();
 
-export function CartSheet({
-  open,
-  onOpenChange,
-  cart,
-  onRemove,
-  onUpdateQuantity,
-}: CartSheetProps) {
   const total = cart.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
     0
   );
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
+    <Sheet open={cartOpen} onOpenChange={setCartOpen}>
       <SheetContent>
         <SheetHeader>
           <SheetTitle>Your cart</SheetTitle>
@@ -65,9 +60,7 @@ export function CartSheet({
                       <Button
                         variant="outline"
                         size="icon-xs"
-                        onClick={() =>
-                          onUpdateQuantity(item.product.id, item.quantity - 1)
-                        }
+                        onClick={() => reduceQuantity(item.product.id)}
                       >
                         −
                       </Button>
@@ -77,9 +70,7 @@ export function CartSheet({
                       <Button
                         variant="outline"
                         size="icon-xs"
-                        onClick={() =>
-                          onUpdateQuantity(item.product.id, item.quantity + 1)
-                        }
+                        onClick={() => increaseQuantity(item.product.id)}
                       >
                         +
                       </Button>
@@ -87,7 +78,7 @@ export function CartSheet({
                         variant="ghost"
                         size="xs"
                         className="ml-auto text-destructive"
-                        onClick={() => onRemove(item.product.id)}
+                        onClick={() => removeFromCart(item.product.id)}
                       >
                         Remove
                       </Button>

@@ -1,10 +1,9 @@
 import { Badge } from "@/components/ui/badge";
+import { useCartStore } from "@/store/cart-store";
 
-type CartBadgeProps = {
-  count: number;
-};
-
-export function CartBadge({ count }: CartBadgeProps) {
+export function CartBadge() {
+  const { cart } = useCartStore();
+  const count = cart.reduce((acc, item) => acc + item.quantity, 0);
   if (count === 0) return null;
 
   return (
